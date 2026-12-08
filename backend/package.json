@@ -1,0 +1,13 @@
+{
+  "name": "quan-ly-thu-chi-backend",
+  "version": "2.0.0",
+  "description": "Backend Node.js cho dự án Quản lý Thu nhập & Chi tiêu cá nhân",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "mysql2": "^3.11.0"
+  }
+}

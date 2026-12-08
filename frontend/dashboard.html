@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng điều khiển - Quản lý Thu Chi Cá nhân</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-box">TC</div>
+      <div>
+        <h2>Quản lý Thu nhập &amp; Chi tiêu Cá nhân</h2>
+        <span>Theo dõi nguồn thu, khoản chi theo tuần và tháng</span>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <span id="userGreeting" class="user-chip">Xin chào...</span>
+      <button id="logoutBtn" class="btn btn-secondary">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mục thống kê trên cùng: Thu theo tuần/tháng & Chi ra theo tuần/tháng -->
+    <section class="kpi-grid">
+      <div class="kpi-card income-week">
+        <div class="kpi-label">Thu nhập tuần này</div>
+        <div id="kpiThuTuan" class="kpi-value text-income">0 ₫</div>
+        <div id="kpiWeekRange" class="kpi-sub">Tuần hiện tại</div>
+      </div>
+
+      <div class="kpi-card income-month">
+        <div class="kpi-label">Thu nhập tháng này</div>
+        <div id="kpiThuThang" class="kpi-value">0 ₫</div>
+        <div id="kpiMonthLabel1" class="kpi-sub">Tháng hiện tại</div>
+      </div>
+
+      <div class="kpi-card expense-week">
+        <div class="kpi-label">Chi tiêu tuần này</div>
+        <div id="kpiChiTuan" class="kpi-value text-expense">0 ₫</div>
+        <div id="kpiWeekRange2" class="kpi-sub">Tuần hiện tại</div>
+      </div>
+
+      <div class="kpi-card expense-month">
+        <div class="kpi-label">Chi tiêu tháng này</div>
+        <div id="kpiChiThang" class="kpi-value">0 ₫</div>
+        <div id="kpiMonthLabel2" class="kpi-sub">Tháng hiện tại</div>
+      </div>
+    </section>
+
+    <!-- Dải tóm tắt số dư ròng -->
+    <section class="balance-strip">
+      <div class="balance-item">Số dư tuần này (Thu − Chi): <strong id="balWeek">0 ₫</strong></div>
+      <div class="balance-item">Số dư tháng này (Thu − Chi): <strong id="balMonth">0 ₫</strong></div>
+      <div class="balance-item">Đang hiển thị: <strong id="balCount">0 giao dịch</strong></div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Cột trái: Form thêm/sửa Thu-Chi (có tự nhập danh mục) & Biểu đồ -->
+      <div>
+        <section class="panel">
+          <div class="panel-header">
+            <h3 id="formTitle" class="panel-title">Ghi nhận giao dịch mới</h3>
+          </div>
+
+          <div class="type-toggle">
+            <button type="button" id="btnTypeThu" class="type-btn active-thu">+ Thu nhập</button>
+            <button type="button" id="btnTypeChi" class="type-btn">− Chi tiêu</button>
+          </div>
+
+          <div id="formAlert" class="alert" role="alert"></div>
+
+          <form id="txForm" novalidate>
+            <input type="hidden" id="txId" />
+            <input type="hidden" id="txType" value="THU" />
+
+            <div class="form-group">
+              <label for="titleInput">Nội dung / Tiêu đề *</label>
+              <input type="text" id="titleInput" placeholder="VD: Lương tháng, Ăn trưa, Tiền điện..." required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="amountInput">Số tiền (VND) *</label>
+                <input type="number" id="amountInput" min="1000" step="1000" placeholder="VD: 500000" required />
+              </div>
+
+              <div class="form-group">
+                <label for="dateInput">Ngày giao dịch *</label>
+                <input type="date" id="dateInput" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="categoryInput" id="categoryLabel">Danh mục nguồn thu *</label>
+              <select id="categoryInput" required></select>
+
+              <!-- Ô tự nhập danh mục mới -->
+              <div id="customCategoryBox" class="custom-cat-box">
+                <input type="text" id="customCategoryInput" placeholder="Nhập tên danh mục nguồn thu/chi mới của bạn..." />
+                <small>Danh mục bạn tự nhập sẽ được lưu lại để chọn nhanh cho những lần sau.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="walletInput">Ví / Tài khoản</label>
+              <select id="walletInput"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="noteInput">Ghi chú</label>
+              <textarea id="noteInput" rows="2" placeholder="Chi tiết thêm (tùy chọn)..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="flex: 1;">Lưu khoản thu</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Hủy</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Cơ cấu theo danh mục</h3>
+            <div class="chart-tabs">
+              <button type="button" id="tabChartThu" class="chart-tab active">Thu nhập</button>
+              <button type="button" id="tabChartChi" class="chart-tab">Chi tiêu</button>
+            </div>
+          </div>
+          <div id="categoryChart" class="chart-wrap"></div>
+        </section>
+      </div>
+
+      <!-- Cột phải: Bộ lọc & Danh sách giao dịch -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Lịch sử Thu nhập &amp; Chi tiêu</h3>
+          <button id="exportCsvBtn" class="btn btn-secondary">Xuất file CSV</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Tìm theo tiêu đề, danh mục, ghi chú..." />
+          <select id="filterType">
+            <option value="">Tất cả (Thu &amp; Chi)</option>
+            <option value="THU">Chỉ Thu nhập</option>
+            <option value="CHI">Chỉ Chi tiêu</option>
+          </select>
+          <select id="filterCategory">
+            <option value="">Tất cả danh mục</option>
+          </select>
+          <input type="month" id="filterMonth" title="Lọc theo tháng" />
+          <button id="resetFilterBtn" class="btn btn-secondary">Xóa lọc</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Loại</th>
+                <th>Nội dung</th>
+                <th>Danh mục</th>
+                <th>Ví</th>
+                <th class="text-right">Số tiền</th>
+                <th class="text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Quản lý Thu Chi Cá nhân</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand-badge">💰 QUẢN LÝ THU NHẬP &amp; CHI TIÊU</div>
+    <h1>Đăng nhập hệ thống</h1>
+    <p class="auth-subtitle">Theo dõi dòng tiền thu vào, chi ra theo tuần và tháng.</p>
+
+    <div id="authAlert" class="alert alert-error" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="username">Tên đăng nhập</label>
+        <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập (VD: an)" autocomplete="username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+    </form>
+
+    <div class="demo-hint">
+      <strong>Tài khoản kiểm thử (Seed Data):</strong><br />
+      Tên đăng nhập: <strong>an</strong> &nbsp;|&nbsp; Mật khẩu: <strong>123456</strong>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
